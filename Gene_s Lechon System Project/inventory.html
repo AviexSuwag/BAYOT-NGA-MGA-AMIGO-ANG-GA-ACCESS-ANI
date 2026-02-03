@@ -1,0 +1,209 @@
+
+
+
+
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gene's Lechon - Inventory</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="css/inventory.css">
+    </head>
+    <body>
+
+        <div id="toast-container"></div>
+
+        <div class="app-container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-piggy-bank brand-icon"></i>
+                    <div class="brand-text">
+                        <h2>Gene's Lechon</h2>
+                        <span>Admin Panel</span>
+                    </div>
+                </div>
+
+                <div class="menu-label">MENU</div>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="pos.html"><i class="fas fa-cash-register"></i> <span>POS System</span></a></li>
+                    <li><a href="sales.html"><i class="fas fa-chart-line"></i> <span>Sales Monitoring</span></a></li>
+                    <li><a href="transactions.html"><i class="fas fa-history"></i> <span>Transactions</span></a></li>
+                </ul>
+
+                <div class="menu-label">INVENTORY</div>
+                <ul class="nav-links">
+                    <li><a href="inventory.html" class="active"><i class="fas fa-boxes"></i> <span>Inventory</span></a></li>
+                    <li><a href="products.html"><i class="fas fa-tag"></i> <span>Products</span></a></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <header>
+                    <div class="header-left">
+                        <h1>Inventory Management</h1>
+                        <p id="currentDate">Loading...</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="summary-card">
+                            <span>Total Items</span>
+                            <h4 id="totalItemsCount">0</h4>
+                        </div>
+                        <div class="summary-card">
+                            <span>Low Stock</span>
+                            <h4 id="lowStockCount" style="color: #f44336;">0</h4>
+                        </div>
+                        <div class="summary-card">
+                            <span>Total Value</span>
+                            <h4 id="totalInventoryValue">₱0.00</h4>
+                        </div>
+                        <button class="btn-secondary" onclick="window.openCategoryManager()"><i class="fas fa-tags"></i> Categories</button>
+                        <button class="btn-primary" onclick="window.openAddModal()"><i class="fas fa-plus"></i> Add Item</button>
+                    </div>
+                </header>
+
+                <div class="inventory-container">
+                    
+                    <div class="filter-bar">
+                        <div class="search-wrap">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search item name or SKU...">
+                        </div>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">All Categories</option>
+                            </select>
+                        <select id="stockFilter" class="filter-select">
+                            <option value="all">All Stock Levels</option>
+                            <option value="low">Low Stock</option>
+                            <option value="out">Out of Stock</option>
+                            <option value="good">Good Stock</option>
+                        </select>
+                        <button class="btn-icon" onclick="window.printInventory()"><i class="fas fa-print"></i></button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Stock Level</th>
+                                    <th>Unit</th>
+                                    <th>Cost</th>
+                                    <th>Supplier</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+        <div class="modal" id="itemModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Item</h3>
+                    <button class="close-modal" onclick="window.closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="inventoryForm">
+                        <input type="hidden" id="itemId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Item Name</label>
+                                <input type="text" id="itemName" class="form-input" placeholder="Item name">
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="itemCategory" class="form-input">
+                                    <option value="" disabled selected>Select Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Current Stock</label>
+                                <input type="number" id="itemStock" class="form-input" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Unit (kg/pcs/L)</label>
+                                <input type="text" id="itemUnit" class="form-input" placeholder="pcs">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cost Price (₱)</label>
+                                <input type="number" id="itemCost" class="form-input" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label>Supplier</label>
+                                <input type="text" id="itemSupplier" class="form-input" placeholder="Supplier Name">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-outline" onclick="window.closeModal()">Cancel</button>
+                    <button class="btn-primary" onclick="window.saveItem()">Save Item</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="deleteModal">
+            <div class="modal-content small-modal text-center">
+                <div class="modal-body" style="padding-top: 20px;">
+                    <i class="fas fa-trash-alt" style="font-size: 40px; color: #f44336; margin-bottom: 20px;"></i>
+                    <h3>Delete Item?</h3>
+                    <p style="color: var(--text-grey); margin-bottom: 25px;">Are you sure you want to remove this inventory item? This action cannot be undone.</p>
+                    <input type="hidden" id="deleteItemId">
+                    <div class="action-buttons-center">
+                        <button class="btn-outline" onclick="window.closeModal()">Cancel</button>
+                        <button class="btn-danger" onclick="window.confirmDelete()">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="categoryManagerModal">
+            <div class="modal-content small-modal">
+                <div class="modal-header">
+                    <h3>Manage Categories</h3>
+                    <button class="close-modal" onclick="window.closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="color: var(--text-grey); font-size: 12px; margin-bottom: 15px;">Existing categories:</p>
+                    <div id="categoryListContainer" class="category-list"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-outline" onclick="window.closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="deleteCategoryModal">
+            <div class="modal-content small-modal text-center">
+                <div class="modal-body" style="padding-top: 20px;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 40px; color: #ff9800; margin-bottom: 20px;"></i>
+                    <h3>Delete Category?</h3>
+                    <p style="color: var(--text-grey); margin-bottom: 25px;">Are you sure? Items using this category might lose their label.</p>
+                    <input type="hidden" id="deleteCatId">
+                    <div class="action-buttons-center">
+                        <button class="btn-outline" onclick="window.closeModal()">Cancel</button>
+                        <button class="btn-danger" onclick="window.confirmDeleteCategory()">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="js/inventory.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Gene's Lechon</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/users.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-piggy-bank brand-icon"></i>
+                <div class="brand-text">
+                    <h2>Gene's Lechon</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                <li><a href="pos.html"><i class="fas fa-cash-register"></i> <span>POS System</span></a></li>
+                <li><a href="sales.html"><i class="fas fa-chart-line"></i> <span>Sales Monitoring</span></a></li>
+                <li><a href="transactions.html"><i class="fas fa-history"></i> <span>Transactions</span></a></li>
+                <li><a href="users.html" class="active"><i class="fas fa-users-cog"></i> <span>Manage Users</span></a></li>
+            </ul>
+
+            <div class="menu-label">INVENTORY</div>
+            <ul class="nav-links">
+                <li><a href="inventory.html"><i class="fas fa-boxes"></i> <span>Inventory</span></a></li>
+                <li><a href="products.html"><i class="fas fa-tag"></i> <span>Products</span></a></li>
+            </ul>
+
+            <div class="menu-label" style="margin-top: 20px;">ACCOUNT</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <h1>Manage Users</h1>
+                    <p id="currentDate">Loading...</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-primary" id="addUserBtn" onclick="window.openUserModal()">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+            </header>
+
+            <div class="users-container">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>System Users</h3>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="userSearch" placeholder="Search by name or email...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>User Profile</th>
+                                    <th>Email Address</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr><td colspan="5" style="text-align:center; padding:30px;">Loading users from database...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New User</h3>
+                <button class="close-modal" onclick="window.closeAllModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <input type="hidden" id="editUserId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" required placeholder="Ex. Juan Dela Cruz">
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="role">
+                                <option value="cashier">Cashier</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" required placeholder="Ex. juan@gmail.com">
+                    </div>
+
+                    <div class="form-group" id="passwordGroup">
+                        <label>Password <small>(Min. 6 characters)</small></label>
+                        <div class="password-input">
+                            <input type="password" id="password" placeholder="******">
+                            <i class="far fa-eye toggle-pass" onclick="window.togglePassVisibility()"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Status</label>
+                        <div class="select-wrapper">
+                            <select id="status">
+                                <option value="active">Active</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-outline" onclick="window.closeAllModals()">Cancel</button>
+                        <button type="submit" class="btn-primary" id="saveUserBtn">Save User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-content small-modal text-center">
+            <div class="modal-body" style="padding-top: 20px;">
+                <div class="icon-circle delete-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <h3>Delete User?</h3>
+                <p style="color: var(--text-grey); margin-bottom: 25px;">This will remove the user from the database. This action cannot be undone.</p>
+                <input type="hidden" id="deleteUserId">
+                <div class="action-buttons-center">
+                    <button class="btn-outline" onclick="window.closeAllModals()">Cancel</button>
+                    <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content small-modal" style="text-align: center; max-width: 350px;">
+            <div style="margin-bottom: 20px;">
+                <div style="background: #fee; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                    <i class="fas fa-sign-out-alt" style="font-size: 28px; color: #f44336; margin-left: 5px;"></i>
+                </div>
+            </div>
+            <h3 style="color: var(--navy); margin-bottom: 10px;">Sign Out?</h3>
+            <p style="color: var(--text-grey); font-size: 14px; margin-bottom: 30px;">
+                Are you sure you want to end your session?
+            </p>
+            <div class="modal-footer" style="justify-content: space-between; padding: 0;">
+                <button class="btn-outline" onclick="document.getElementById('logoutModal').style.display='none'">Cancel</button>
+                <button class="btn-danger" onclick="window.confirmLogout()">Yes, Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/users.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

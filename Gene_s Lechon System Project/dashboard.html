@@ -1,0 +1,198 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene's Lechon - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-piggy-bank brand-icon"></i>
+        <div class="brand-text">
+            <h2>Gene's Lechon</h2>
+            <span>Admin Panel</span>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU</div>
+    <ul class="nav-links">
+        <li>
+           <a href="dashboard.html" id="link-dashboard" class="active">
+                <i class="fas fa-th-large"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="pos.html" id="link-pos">
+                <i class="fas fa-cash-register"></i> <span>POS System</span>
+            </a>
+        </li>
+        <li>
+            <a href="sales.html" id="link-sales">
+                <i class="fas fa-chart-line"></i> <span>Sales Monitoring</span>
+            </a>
+        </li>
+        <li>
+            <a href="transactions.html" id="link-transactions">
+                <i class="fas fa-history"></i> <span>Transactions</span>
+            </a>
+            <li><a href="users.html"><i class="fas fa-users"></i> <span>Manage Users</span></a></li>
+        </li>
+    </ul>
+
+    <div class="menu-label">INVENTORY</div>
+    <ul class="nav-links">
+        <li>
+            <a href="inventory.html" id="link-inventory">
+                <i class="fas fa-boxes"></i> <span>Inventory</span>
+            </a>
+        </li>
+        <li>
+            <a href="products.html" id="link-products">
+                <i class="fas fa-tag"></i> <span>Products</span>
+            </a>
+        </li>
+    </ul>
+</aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <h1>Dashboard Overview</h1>
+                    <p id="currentDate">Loading...</p>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=ff4e00&color=fff" alt="Admin">
+                        <div class="user-info">
+                            <span class="name" id="display-name">Administrator</span>
+                            <span class="role" id="display-role">Manager</span>
+                        </div>
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                        
+                        <div class="profile-dropdown">
+                            <a href="#" onclick="window.openProfileModal()"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="#" onclick="window.openSettingsModal()"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="divider"></div>
+                            <a href="#" class="logout" onclick="window.confirmLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <div class="stats-column">
+                    <div class="stat-card orange">
+                        <div class="icon-box"><i class="fas fa-wallet"></i></div>
+                        <div>
+                            <span class="label">Total Sales</span>
+                            <h3 id="stat-total-sales">₱0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="icon-box"><i class="fas fa-shopping-bag"></i></div>
+                        <div>
+                            <span class="label">Total Orders</span>
+                            <h3 id="stat-total-orders">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                        <div>
+                            <span class="label">Avg. Order</span>
+                            <h3 id="stat-avg-sales">₱0.00</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-sales">
+                    <div class="card-header">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-actions">
+                            <span class="legend-dot"></span> Revenue
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="salesTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-category">
+                    <div class="card-header">
+                        <h3>Top Categories</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-hours">
+                    <div class="card-header">
+                        <h3>Peak Hours</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="peakHoursChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h3>System Settings</h3>
+                <button class="close-modal" onclick="window.closeModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Dark Mode</h4>
+                        <p>Switch to dark theme</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeSwitch">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="window.saveSettings()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content small-modal text-center">
+            <div class="modal-body" style="padding-top: 30px;">
+                <i class="fas fa-sign-out-alt" style="font-size: 40px; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3 style="margin-bottom: 10px;">Sign Out?</h3>
+                <p style="color: var(--text-grey); margin-bottom: 30px;">Are you sure you want to log out of the system?</p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-outline" onclick="window.closeModals()">Cancel</button>
+                    <button class="btn-danger" onclick="window.performLogout()">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

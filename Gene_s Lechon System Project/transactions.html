@@ -1,0 +1,160 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene's Lechon - Transaction History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/transactions.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-piggy-bank brand-icon"></i>
+                <div class="brand-text">
+                    <h2>Gene's Lechon</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                <li><a href="pos.html"><i class="fas fa-cash-register"></i> <span>POS System</span></a></li>
+                <li><a href="sales.html"><i class="fas fa-chart-line"></i> <span>Sales Monitoring</span></a></li>
+                <li><a href="transactions.html" class="active"><i class="fas fa-history"></i> <span>Transactions</span></a></li>
+            </ul>
+
+            <div class="menu-label">INVENTORY</div>
+            <ul class="nav-links">
+                <li><a href="inventory.html"><i class="fas fa-boxes"></i> <span>Inventory</span></a></li>
+                <li><a href="products.html"><i class="fas fa-tag"></i> <span>Products</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <h1>Transactions</h1>
+                    <p id="currentDate">Loading...</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+                </div>
+            </header>
+
+            <div class="transactions-container">
+                
+                <div class="filter-card">
+                    <div class="filter-header">
+                        <i class="fas fa-filter"></i> <span>Filter Transactions</span>
+                    </div>
+                    <div class="filter-body">
+                        <div class="search-group">
+                            <input type="text" id="searchInput" placeholder="Search Order ID or Customer...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="select-group">
+                            <select id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="completed">Completed</option>
+                                <option value="refunded">Refunded</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <select id="methodFilter">
+                                <option value="all">All Methods</option>
+                                <option value="cash">Cash</option>
+                                <option value="gcash">GCash</option>
+                                <option value="bank">Bank</option>
+                            </select>
+                        </div>
+                        <div class="date-group">
+                            <input type="date" id="dateFilter">
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn-apply" id="applyFilterBtn">Apply</button>
+                            <button class="btn-reset" id="resetFilterBtn">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>Transaction Volume</h3>
+                        <div class="chart-wrap">
+                            <canvas id="volumeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Payment Methods</h3>
+                        <div class="chart-wrap">
+                            <canvas id="methodChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span class="showing-text" id="showingText">Showing 0 entries</span>
+                        <div class="pagination">
+                            <button class="page-btn disabled"><i class="fas fa-chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transaction Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/transactions.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
